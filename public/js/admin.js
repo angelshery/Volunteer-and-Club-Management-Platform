@@ -1060,6 +1060,7 @@ const adminStatsMessage = document.getElementById("adminStatsMessage");
 
 // ===== FETCH ADMIN STATISTICS =====
 
+
 async function loadAdminStatistics() {
 
     try {
@@ -1072,21 +1073,21 @@ async function loadAdminStatistics() {
 
         const stats = await response.json();
 
-        // Update statistics cards
-        statTotalClubs.textContent = stats.total_clubs;
+        totalClubs.textContent = stats.total_clubs;
 
-        statTotalOpportunities.textContent =
+        totalOpportunities.textContent =
             stats.total_opportunities;
 
-        statTotalMembers.textContent = stats.total_members;
+        totalMembers.textContent =
+            stats.total_members;
 
-        statTotalRegistrations.textContent =
+        totalRegistrations.textContent =
             stats.total_registrations;
 
-        statTotalAttended.textContent =
+        totalAttended.textContent =
             stats.total_attended;
 
-        statVerifiedHours.textContent =
+        totalVerifiedHours.textContent =
             Number(stats.verified_hours || 0);
 
         adminStatsMessage.textContent = "";

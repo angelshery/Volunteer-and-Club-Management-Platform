@@ -134,7 +134,7 @@ app.post("/register", function (req, res) {
                 res.send("Registration failed");
             }
         } else {
-            res.send(`<h2>You have successfully registered!</h2><a href="login.html">Login here</a>`);
+            return res.redirect("/login.html?success=1");
         }
     });
 });
@@ -149,7 +149,7 @@ app.post("/login", function (req, res) {
             return res.send("Login failed");
         }
         if (result.length === 0 || hashPassword(password, result[0].salt) !== result[0].password) {
-            return res.send(`<p>The login credentials were incorrect.</p><a href="login.html">Login again</a>`);
+            return res.redirect("/login.html?error=1");
         }
 
         // Remember who is logged in
@@ -1657,6 +1657,377 @@ app.get("/api/student/my-events", requireStudentApi, function (req, res) {
     });
 });
 
+// ===== RECOMMENDATION HELPER FUNCTIONS =====
+
+function getKeywords(value) {
+
+    if (!value) {
+        return [];
+    }
+
+    return [...new Set(
+        value.toLowerCase()
+            .split(/[,;\n]+/)
+            .map(item => item.trim())
+            .filter(item => item.length > 0)
+    )];
+}
+
+
+function matchesKeyword(value, keyword) {
+
+    if (!value) {
+        return false;
+    }
+
+    return value.toLowerCase().includes(keyword);
+}
+
+// ===== CHECK STUDENT AVAILABILITY =====
+
+function matchesAvailability(availability, eventDate) {
+
+    if (!availability || !eventDate) {
+        return false;
+    }
+
+    const date = new Date(eventDate);
+
+    const day = date.toLocaleDateString("en-US", {
+        weekday: "long"
+    }).toLowerCase();
+
+    const available = availability.toLowerCase();
+
+    const isWeekend =
+        day === "saturday" || day === "sunday";
+
+    if (available.includes("weekend") && isWeekend) {
+        return true;
+    }
+
+    if (available.includes("weekday") && !isWeekend) {
+        return true;
+    }
+
+    if (available.includes(day)) {
+        return true;
+    }
+
+    return false;
+}
+// ===== PERSONALIZED CLUB RECOMMENDATIONS =====
+
+app.get(
+    "/api/student/recommended-clubs",
+    requireStudentApi,
+    function (req, res) {
+
+        const userId = req.session.userId;
+
+        const profileSql = `
+            SELECT interests, skills
+            FROM users
+            WHERE id = ?
+        `;
+
+        conn.query(profileSql, [userId], function (err, users) {
+
+            if (err) {
+                console.error(err);
+
+                return res.status(500).json({
+                    error: "Unable to retrieve student profile"
+                });
+            }
+
+            if (users.length === 0) {
+                return res.status(404).json({
+                    error: "Student not found"
+                });
+            }
+
+            const interests = getKeywords(users[0].interests);
+            const skills = getKeywords(users[0].skills);
+
+            const clubsSql = `
+                SELECT
+                    c.id,
+                    c.name,
+                    c.category,
+                    c.description
+                FROM clubs c
+                WHERE NOT EXISTS (
+                    SELECT 1
+                    FROM club_members cm
+                    WHERE cm.club_id = c.id
+                    AND cm.user_id = ?
+                )
+            `;
+
+            conn.query(clubsSql, [userId], function (err, clubs) {
+
+                if (err) {
+                    console.error(err);
+
+                    return res.status(500).json({
+                        error: "Unable to retrieve clubs"
+                    });
+                }
+
+                const recommendations = clubs.map(club => {
+
+                    let score = 0;
+                    const reasons = [];
+
+                    interests.forEach(interest => {
+
+                        let matched = false;
+
+                        if (matchesKeyword(club.category, interest)) {
+                            score += 5;
+                            matched = true;
+                        }
+
+                        if (matchesKeyword(club.name, interest)) {
+                            score += 3;
+                            matched = true;
+                        }
+
+                        if (matchesKeyword(club.description, interest)) {
+                            score += 2;
+                            matched = true;
+                        }
+
+                        if (matched) {
+                            reasons.push("Matches your interest: " + interest);
+                        }
+
+                    });
+
+                    skills.forEach(skill => {
+
+                        if (matchesKeyword(club.description, skill)) {
+
+                            score += 3;
+
+                            reasons.push("Matches your skill: " + skill);
+                        }
+
+                    });
+
+                    return {
+                        ...club,
+                        score: score,
+                        reasons: reasons
+                    };
+
+                })
+                .filter(club => club.score > 0)
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 5);
+
+                res.json(recommendations);
+
+            });
+
+        });
+
+    }
+);
+
+
+// ===== PERSONALIZED VOLUNTEER RECOMMENDATIONS =====
+
+app.get(
+    "/api/student/recommended-opportunities",
+    requireStudentApi,
+    function (req, res) {
+
+        const userId = req.session.userId;
+
+        // Retrieve student preferences
+        const profileSql = `
+            SELECT interests, skills, availability
+            FROM users
+            WHERE id = ?
+        `;
+
+        conn.query(profileSql, [userId], function (err, users) {
+
+            if (err) {
+                console.error(err);
+
+                return res.status(500).json({
+                    error: "Unable to retrieve student profile"
+                });
+            }
+
+            if (users.length === 0) {
+                return res.status(404).json({
+                    error: "Student not found"
+                });
+            }
+
+            const student = users[0];
+
+            const interests = getKeywords(student.interests);
+            const skills = getKeywords(student.skills);
+
+            // Retrieve eligible volunteer opportunities
+            const opportunitiesSql = `
+                SELECT
+                    o.id,
+                    o.title,
+                    o.description,
+                    o.location,
+                    o.event_date,
+                    o.hours,
+                    o.spots,
+                    o.tags,
+                    c.name AS club_name,
+                    c.category AS club_category,
+
+                    (
+                        SELECT COUNT(*)
+                        FROM registrations r
+                        WHERE r.opportunity_id = o.id
+                    ) AS registered_count
+
+                FROM opportunities o
+
+                INNER JOIN clubs c
+                    ON o.club_id = c.id
+
+                WHERE o.event_date > NOW()
+
+                AND NOT EXISTS (
+                    SELECT 1
+                    FROM registrations r
+                    WHERE r.opportunity_id = o.id
+                    AND r.user_id = ?
+                )
+
+                AND (
+                    SELECT COUNT(*)
+                    FROM registrations r
+                    WHERE r.opportunity_id = o.id
+                ) < o.spots
+            `;
+
+            conn.query(
+                opportunitiesSql,
+                [userId],
+                function (err, opportunities) {
+
+                    if (err) {
+                        console.error(err);
+
+                        return res.status(500).json({
+                            error: "Unable to retrieve opportunities"
+                        });
+                    }
+
+                    const recommendations = opportunities.map(event => {
+
+                        let score = 0;
+                        const reasons = [];
+
+                        // Match student interests
+                        interests.forEach(interest => {
+
+                            let matched = false;
+
+                            if (matchesKeyword(event.club_category, interest)) {
+                                score += 5;
+                                matched = true;
+                            }
+
+                            if (matchesKeyword(event.title, interest)) {
+                                score += 3;
+                                matched = true;
+                            }
+
+                            if (matchesKeyword(event.description, interest)) {
+                                score += 2;
+                                matched = true;
+                            }
+
+                            if (matchesKeyword(event.tags, interest)) {
+                                score += 4;
+                                matched = true;
+                            }
+
+                            if (matched) {
+                                reasons.push(
+                                    "Matches your interest: " + interest
+                                );
+                            }
+
+                        });
+
+                        // Match student skills
+                        skills.forEach(skill => {
+
+                            let matched = false;
+
+                            if (matchesKeyword(event.description, skill)) {
+                                score += 3;
+                                matched = true;
+                            }
+
+                            if (matchesKeyword(event.tags, skill)) {
+                                score += 4;
+                                matched = true;
+                            }
+
+                            if (matched) {
+                                reasons.push(
+                                    "Matches your skill: " + skill
+                                );
+                            }
+
+                        });
+
+                        // Match student availability
+                        if (
+                            matchesAvailability(
+                                student.availability,
+                                event.event_date
+                            )
+                        ) {
+                            score += 5;
+
+                            reasons.push(
+                                "Matches your availability"
+                            );
+                        }
+
+                        return {
+                            ...event,
+                            score: score,
+                            reasons: reasons,
+                            available_spots:
+                                event.spots - event.registered_count
+                        };
+
+                    })
+                    .filter(event => event.score > 0)
+                    .sort((a, b) =>
+                        b.score - a.score ||
+                        new Date(a.event_date) - new Date(b.event_date)
+                    )
+                    .slice(0, 5);
+
+                    res.json(recommendations);
+
+                }
+            );
+
+        });
+
+    }
+);
 
 app.listen(3000, function () {
     console.log("Server running at http://localhost:3000");

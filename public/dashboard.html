@@ -7,44 +7,25 @@
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="dashboard-page">
-
-<div class="app-layout">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-        <nav class="sidebar-nav">
-            <ul>
-                <li><a href="/dashboard" class="selected">Dashboard</a></li>
-                <li><a href="/clubs">Explore Clubs</a></li>
-                <li><a href="/opportunities">Opportunities</a></li>
-                <li><a href="/my-events">My Events</a></li>
-                <li><a href="/profile">My Profile</a></li>
-                <li style="float: right;"><a href="/logout">Logout</a></li>
-            </ul>
+    <h2 class="logo">Cluviora</h2>
+    <!-- Navigation bar -->
+        <nav class="navbar">
+            <div class="nav-links">
+                <ul>
+                    <li><a href="/dashboard" class="selected">Overview</a></li>
+                    <li><a href="/clubs">Explore Clubs</a></li>
+                    <li><a href="/opportunities">Opportunities</a></li>
+                    <li><a href="/my-events">My Events</a></li>
+                    <li><a href="/profile">My Profile</a></li>
+                    <li style="float: right;"><a href="/logout">Logout</a></li>
+                </ul>
+            </div>
         </nav>
-    </aside>
+
 
     <!-- Main Content -->
     <main class="dashboard-main">
-
-        <header class="dashboard-header">
-            <div>
-        </nav>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="dashboard-main">
-
-        <header class="dashboard-header">
-            <div>
-                <h1>Student Dashboard</h1>
-                <p>Welcome back, <span id="studentName">Student</span>!</p>
-            </div>
-
-            <div class="header-user">
-                <span class="user-avatar">👤</span>
-                <span id="headerName">Student</span>
-            </div>
-        </header>
+        <h1>Welcome back, <span id="studentName">Student</span>!</h1>
 
         <!-- Welcome Banner -->
         <section class="welcome-banner">
@@ -93,6 +74,21 @@
             </div>
         </section>
 
+        <!-- ===== PERSONALIZED CLUB RECOMMENDATIONS ===== -->
+
+        <section class="recommendation-section">
+
+            <h2>Recommended Clubs for You</h2>
+
+            <p>Discover clubs that match your interests and skills.</p>
+
+            <p id="recommendedClubsMessage"></p>
+
+            <div id="recommendedClubsList"
+                class="recommendation-grid">
+            </div>
+
+        </section>
         <!-- Quick Actions -->
         <section class="dashboard-section">
             <h2>Quick Actions</h2>
@@ -159,9 +155,26 @@
                 </p>
             </div>
         </section>
+        <!-- ===== PERSONALIZED VOLUNTEER RECOMMENDATIONS ===== -->
 
+        <section class="recommendation-section">
+
+            <h2>Recommended Volunteer Opportunities</h2>
+
+            <p>
+                Discover volunteer opportunities that match
+                your interests, skills, and availability.
+            </p>
+
+            <p id="recommendedOpportunitiesMessage"></p>
+
+            <div id="recommendedOpportunitiesList"
+                class="recommendation-grid">
+            </div>
+
+        </section>
     </main>
-</div>
+
 
 <script src="/js/dashboard.js"></script>
 </body>

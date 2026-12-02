@@ -4,12 +4,20 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-    <div class="logo">
-            <h1>Cluviora</h1>
-            <p>Volunteer & Club Management Platform</p>
-    </div>
-
+   <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html">Cluviora</a>
+        </div>
+        <div class="nav-links">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html" class="active">Login</a></li>
+                <li><a href="register.html" class="signup-btn">Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
 
     <div class="auth-card">
     <h1>Login</h1>
@@ -30,6 +38,19 @@
         <a href="register.html">Register here</a>
     </p>
     </div>
+    <p id="login-error"></p>
+    <p id="register-success"></p>
+    <script>
+        const params = new URLSearchParams(window.location.search);
 
+        if (params.get("error") === "1") {
+            document.getElementById("login-error").textContent =
+                "The login credentials were incorrect. Please try again.";
+        }
+        if (params.get("success") === "1") {
+        document.getElementById("register-success").textContent =
+            "You have successfully registered! Please log in.";
+    }
+    </script>
 </body>
 </html>

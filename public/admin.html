@@ -19,7 +19,6 @@
                 <li><a href="#manageClubs">Manage Clubs</a></li>
                 <li><a href="#manageEvents">Manage Opportunities</a></li>
                 <li><a href="#attendance">Attendance & Hours</a></li>
-                <li><a href="#statistics">Statistics</a></li>
                 <li style="float: right;"><a href="/logout">Logout</a></li>
             </ul>
         </nav>
@@ -31,9 +30,7 @@
         <header class="dashboard-header">
             <div>
                 <h1>Admin Dashboard</h1>
-                <p>
-                    Welcome, <span id="adminName">Administrator</span>!
-                </p>
+                <p>Welcome, <span id="adminName">Administrator</span>!</p>
             </div>
 
             <div class="header-user">
@@ -44,14 +41,9 @@
 
         <!-- Overview -->
         <section id="overview" class="dashboard-section">
-
             <div class="welcome-banner">
                 <h2>Manage Your Volunteer Community</h2>
-                <p>
-                    Create clubs, organize volunteer events,
-                    manage registrations, and track student
-                    participation.
-                </p>
+                <p>Create clubs, organize volunteer events, manage registrations, and track student participation.</p>
             </div>
 
             <h2>Platform Overview</h2>
@@ -69,11 +61,20 @@
                     <h3 id="totalOpportunities">—</h3>
                     <p>Volunteer Opportunities</p>
                 </div>
+                <div class="stat-card">
+                    <h3>Club Members</h3>
+                    <h2 id="totalMembers">0</h2>
+                </div>
 
                 <div class="stat-card">
                     <div class="stat-icon">📋</div>
                     <h3 id="totalRegistrations">—</h3>
                     <p>Event Registrations</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Attended Registrations</h3>
+                    <h2 id="totalAttended">0</h2>
                 </div>
 
                 <div class="stat-card">
@@ -92,20 +93,12 @@
                 <button type="button" class="dashboard-btn" id="addClubBtn">+ Add Club</button>
             </div>
                 <!-- Add Club Form -->
-    <div id="addClubFormContainer"
-         class="profile-card"
-         hidden>
-
+    <div id="addClubFormContainer" class="profile-card" hidden>
         <h3 id="clubFormTitle">Create a New Club</h3>
-
         <form id="addClubForm">
-
             <div class="form-group">
                 <label for="clubName">Club Name</label>
-                <input type="text"
-                       id="clubName"
-                       maxlength="150"
-                       required>
+                <input type="text" id="clubName" maxlength="150" required>
             </div>
 
             <div class="form-group">
@@ -126,11 +119,7 @@
 
             <div class="form-group">
                 <label for="clubDescription">Description</label>
-
-                <textarea id="clubDescription"
-                          rows="4"
-                          placeholder="Describe the purpose of this club"
-                          required></textarea>
+                <textarea id="clubDescription" rows="4" placeholder="Describe the purpose of this club" required></textarea>
             </div>
 
             <div class="club-form-actions">
@@ -144,12 +133,8 @@
     <p id="clubMessage" role="status"></p>
             <div class="content-panel">
                 <p>Create, edit, and manage student clubs.</p>
-
                 <div id="clubsList">
-                    <p class="empty-message">
-                        Club management will be connected
-                        to the database next.
-                    </p>
+                    <p class="empty-message">Club management will be connected to the database next.</p>
                 </div>
             </div>
         </section>
@@ -353,49 +338,6 @@
 </div>
 
         </section>
-
-        <!-- ADMIN Statistics -->
-        <section id="statistics" class="dashboard-section">
-            <h2>Participation Statistics</h2>
-
-            <div class="content-panel">
-                <p>
-                    View club,student participation,and verified volunteer hours.
-                </p>
-
-                <div class="admin-stats-grid">
-
-    <div class="admin-stat-card">
-        <h3>Total Clubs</h3>
-        <h2 id="statTotalClubs">0</h2>
-    </div>
-
-    <div class="admin-stat-card">
-        <h3>Volunteer Opportunities</h3>
-        <h2 id="statTotalOpportunities">0</h2>
-    </div>
-
-    <div class="admin-stat-card">
-        <h3>Club Members</h3>
-        <h2 id="statTotalMembers">0</h2>
-    </div>
-
-    <div class="admin-stat-card">
-        <h3>Event Registrations</h3>
-        <h2 id="statTotalRegistrations">0</h2>
-    </div>
-
-    <div class="admin-stat-card">
-        <h3>Events Attended</h3>
-        <h2 id="statTotalAttended">0</h2>
-    </div>
-
-    <div class="admin-stat-card">
-        <h3>Verified Volunteer Hours</h3>
-        <h2 id="statVerifiedHours">0</h2>
-    </div>
-
-</div>
 
 <p id="adminStatsMessage" aria-live="polite"></p>
             </div>
