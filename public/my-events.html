@@ -1,3 +1,4 @@
+<!--VIEW EVENTS when students log in-->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -5,20 +6,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>My Events | Cluviora</title>
-
     <link rel="stylesheet" href="/styles.css">
 </head>
 
 <body>
-
     <div class="dashboard-layout">
-
-        <!-- Student Sidebar -->
-        <aside class="sidebar">
-
-            <h2>Cluviora</h2>
+        <h2>Cluviora</h2>
 
             <nav class="navbar">
                 <div class="nav-links">
@@ -33,28 +27,11 @@
                 </div>
             </nav>
 
-        </aside>
-
         <!-- Main Content -->
-        <main class="dashboard-main">
-
+        <div class="dashboard-main">
             <div class="explore-header">
-            </nav>
-
-        </aside>
-
-        <!-- Main Content -->
-        <main class="dashboard-main">
-
-            <div class="explore-header">
-
                 <h1>My Events</h1>
-
-                <p>
-                    Track your volunteer registrations,
-                    attendance, and verified volunteer hours.
-                </p>
-
+                <p>Track your volunteer registrations, attendance, and verified volunteer hours.</p>
             </div>
 
             <!-- Volunteer Statistics -->
@@ -80,8 +57,7 @@
             <!-- Event Filters -->
             <div class="club-filters">
 
-                <select id="myEventFilter"
-                        aria-label="Filter my events">
+                <select id="myEventFilter" aria-label="Filter my events">
 
                     <option value="All">All Events</option>
                     <option value="Upcoming">Upcoming Events</option>
@@ -102,10 +78,9 @@
             <!-- Dynamically Generated Event Cards -->
             <div id="myEventsList"></div>
 
-        </main>
+        </div>
 
     </div>
-
     <script src="/js/my-events.js"></script>
 
 </body>

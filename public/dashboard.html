@@ -1,3 +1,6 @@
+<!--STUDENT DASHBOARD-->
+<!--The dashboard is displayed when the student logs in to the application-->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,169 +15,122 @@
         <nav class="navbar">
             <div class="nav-links">
                 <ul>
-                    <li><a href="/dashboard" class="selected">Overview</a></li>
+                    <li><a href="/dashboard" class="active">Overview</a></li>
                     <li><a href="/clubs">Explore Clubs</a></li>
-                    <li><a href="/opportunities">Opportunities</a></li>
+                    <li><a href="/opportunities">Volunteer Opportunities</a></li>
                     <li><a href="/my-events">My Events</a></li>
                     <li><a href="/profile">My Profile</a></li>
-                    <li style="float: right;"><a href="/logout">Logout</a></li>
+                    <li><a href="/logout">Logout</a></li>
                 </ul>
             </div>
         </nav>
 
 
     <!-- Main Content -->
-    <main class="dashboard-main">
+    <div class="dashboard-main">
         <h1>Welcome back, <span id="studentName">Student</span>!</h1>
-
         <!-- Welcome Banner -->
-        <section class="welcome-banner">
+        <div class="welcome-banner">
             <h2>Make an Impact Today!</h2>
-            <p>
-                Explore student clubs, discover volunteer
-                opportunities, and track your community
-                involvement in one place.
+            <p>Explore student clubs, discover volunteer opportunities, 
+                and track your community involvement in one place.
             </p>
-
-            <a href="/opportunities.html" class="dashboard-btn">
-                Find Opportunities
-            </a>
-        </section>
+            <a href="/opportunities.html" class="cta-btn">Find Opportunities</a>
+        </div>
 
         <!-- Statistics -->
-        <section class="dashboard-section">
+        <div class="dashboard-section">
             <h2>Your Activity Overview</h2>
 
             <div class="stats-grid">
-
                 <div class="stat-card">
-                    <div class="stat-icon">👥</div>
+                    <div class="feature-icon">👥</div>
                     <h3 id="clubsJoined">—</h3>
                     <p>Clubs Joined</p>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon">📅</div>
+                    <div class="feature-icon">📅</div>
                     <h3 id="registeredEvents">—</h3>
                     <p>Registered Events</p>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon">⏱️</div>
+                    <div class="feature-icon">⏱️</div>
                     <h3 id="volunteerHours">—</h3>
                     <p>Verified Volunteer Hours</p>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon">✅</div>
+                    <div class="feature-icon">✅</div>
                     <h3 id="eventsAttended">—</h3>
                     <p>Events Attended</p>
                 </div>
-
             </div>
-        </section>
+        </div>
 
-        <!-- ===== PERSONALIZED CLUB RECOMMENDATIONS ===== -->
-
-        <section class="recommendation-section">
-
-            <h2>Recommended Clubs for You</h2>
-
-            <p>Discover clubs that match your interests and skills.</p>
-
-            <p id="recommendedClubsMessage"></p>
-
-            <div id="recommendedClubsList"
-                class="recommendation-grid">
-            </div>
-
-        </section>
         <!-- Quick Actions -->
-        <section class="dashboard-section">
+        <div class="dashboard-section">
             <h2>Quick Actions</h2>
 
             <div class="quick-actions">
-
                 <div class="action-card">
                     <h3>👥 Join a Club</h3>
-                    <p>
-                        Discover organizations that match
-                        your interests and skills.
-                    </p>
-                    <a href="/clubs.html">Explore Clubs →</a>
+                    <p>Discover organizations that match your interests and skills.</p>
+                    <a href="/clubs.html" class="cta-btn">Explore Clubs →</a>
                 </div>
 
                 <div class="action-card">
                     <h3>📅 Find Volunteer Events</h3>
-                    <p>
-                        Browse upcoming opportunities and
-                        register for events.
-                    </p>
-                    <a href="/opportunities.html">
-                        Browse Events →
-                    </a>
+                    <p>Browse upcoming opportunities and register for events.</p>
+                    <a href="/opportunities.html" class="cta-btn">Browse Events →</a>
                 </div>
 
                 <div class="action-card">
                     <h3>👤 Complete Your Profile</h3>
-                    <p>
-                        Add your interests, skills, and
-                        availability for better recommendations.
-                    </p>
-                    <a href="/profile.html">
-                        Update Profile →
-                    </a>
+                    <p>Add your interests, skills, and availability for better recommendations.</p>
+                    <a href="/profile.html" class="cta-btn">Update Profile →</a>
                 </div>
-
             </div>
-        </section>
+        </div>
 
         <!-- Upcoming Events -->
-        <section class="dashboard-section">
+        <div class="dashboard-section">
             <div class="section-heading">
                 <h2>My Upcoming Events</h2>
-                <a href="/my-events.html">View All →</a>
+                <a href="/my-events.html" class="cta-btn">View All →</a>
             </div>
-
             <div class="content-panel" id="upcomingEvents">
-                <p class="empty-message">
-                    Event information will appear here
-                    once you register for opportunities.
+                <p class="empty-message">Event information will appear here once you register for opportunities.
                 </p>
             </div>
-        </section>
+        </div>
 
-        <!-- Recommendations -->
-        <section class="dashboard-section">
-            <h2>Recommended For You</h2>
+        <!-- ===== PERSONALIZED CLUB RECOMMENDATIONS ===== -->
 
-            <div class="content-panel" id="recommendations">
-                <p class="empty-message">
-                    Personalized opportunities will appear
-                    here based on your interests and skills.
-                </p>
-            </div>
-        </section>
-        <!-- ===== PERSONALIZED VOLUNTEER RECOMMENDATIONS ===== -->
-
-        <section class="recommendation-section">
-
-            <h2>Recommended Volunteer Opportunities</h2>
-
-            <p>
-                Discover volunteer opportunities that match
-                your interests, skills, and availability.
-            </p>
-
-            <p id="recommendedOpportunitiesMessage"></p>
-
-            <div id="recommendedOpportunitiesList"
+        <div class="recommendation-section">
+            <h2>Recommended Clubs for You</h2>
+            <p>Discover clubs that match your interests and skills.</p>
+            <p id="recommendedClubsMessage"></p>
+            <div id="recommendedClubsList"
                 class="recommendation-grid">
             </div>
+        </div>
 
-        </section>
-    </main>
+        <!-- ===== PERSONALIZED VOLUNTEER RECOMMENDATIONS ===== -->
 
+        <div class="dashboard-section">
+            <h2>Recommended Volunteer Opportunities</h2>
+            <p>Discover volunteer opportunities that match your interests, skills, and availability.</p>
+            <p id="recommendedOpportunitiesMessage"></p>
+            <div id="recommendedOpportunitiesList" class="recommendation-grid"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>2026 Cluviora. All rights reserved.</p>
+    </footer>
 
 <script src="/js/dashboard.js"></script>
 </body>

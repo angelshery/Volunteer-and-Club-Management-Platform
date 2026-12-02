@@ -8,12 +8,8 @@
 </head>
 
 <body>
-
     <div class="dashboard-layout">
-
         <!-- Student Sidebar -->
-        <aside class="sidebar">
-
             <h2>Cluviora</h2>
 
             <nav class="navbar">
@@ -29,29 +25,17 @@
                 </div>
             </nav>
 
-        </aside>
-
         <!-- Main Content -->
-        <main class="dashboard-main">
+        <div class="dashboard-main">
 
             <div class="explore-header">
                 <h1>Explore Clubs</h1>
-
-                <p>
-                    Discover communities that match your interests,
-                    develop new skills, and make a difference.
-                </p>
+                <p> Discover communities that match your interests, develop new skills, and make a difference.</p>
             </div>
 
             <!-- Search and Filter -->
             <div class="club-filters">
-
-                <input
-                    type="search"
-                    id="clubSearch"
-                    placeholder="Search clubs by name or keyword..."
-                    aria-label="Search clubs"
-                >
+                <input type="search" id="clubSearch" placeholder="Search clubs by name or keyword..." aria-label="Search clubs">
 
                 <select id="categoryFilter" aria-label="Filter by category">
                     <option value="All">All Categories</option>
@@ -82,7 +66,7 @@
             <!-- Dynamically Generated Club Cards -->
             <div id="studentClubsList"></div>
 
-        </main>
+        </div>
 
     </div>
 

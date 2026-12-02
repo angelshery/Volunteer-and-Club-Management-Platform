@@ -422,8 +422,38 @@ footer{
     font-size: 14px;
 
 }
+/*====STUDENT DASHBOARD====*/
+
+/* Welcome Banner */
+.welcome-banner {
+    background: linear-gradient(135deg, #fff8f0, #fce4cc);
+    padding: 35px;
+    border-radius: 14px;
+}
+
+.welcome-banner h2 {
+    font-size: 28px;
+    color: #293241;
+    margin-bottom: 10px;
+}
+
+.welcome-banner p {
+    color: #59616d;
+    margin-bottom: 20px;
+}
 /*Statistics Grid*/
 .stats-grid{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+.stat-card h3 {
+    font-size: 32px;
+    color: #293241;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    color: #59616d;
+    font-size: 15px;
 }

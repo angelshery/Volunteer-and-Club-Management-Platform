@@ -6,11 +6,9 @@
     <title>My Profile | Volunteer Hub</title>
     <link rel="stylesheet" href="/styles.css">
 </head>
-<body class="dashboard-page">
+<body>
 
 <div class="app-layout">
-
-    <aside class="sidebar">
         <h2>Cluviora</h2>
         <nav class="navbar">
             <div class="nav-links">
@@ -24,20 +22,17 @@
                 </ul>
             </div>
         </nav>
-    </aside>
 
-    <main class="dashboard-main">
-        <header class="dashboard-header">
-            <div>
-                <h1>My Profile</h1>
-                <p>Manage your personal information and preferences.</p>
-            </div>
-        </header>
+    <div class="dashboard-main">
+        <div>
+            <h1>My Profile</h1>
+            <p>Manage your personal information and preferences.</p>
+        </div>
 
         <div class="profile-container">
             <form id="profileForm">
                 <!-- Personal Information -->
-                <section class="profile-card">
+                <div class="profile-card">
                     <h2>Personal Information</h2>
 
                     <div class="profile-grid">
@@ -61,10 +56,10 @@
                             <input type="text" id="username" readonly>
                         </div>
                     </div>
-                </section>
+                </div>
 
                 <!-- Interests -->
-                <section class="profile-card">
+                <div class="profile-card">
                     <h2>My Interests</h2>
                     <p>Select the areas you're interested in.</p>
 
@@ -78,10 +73,10 @@
                         <label><input type="checkbox" name="interests" value="Arts & Culture"> Arts & Culture</label>
                         <label><input type="checkbox" name="interests" value="Sports"> Sports</label>
                     </div>
-                </section>
+                </div>
 
                 <!-- Skills -->
-                <section class="profile-card">
+                <div class="profile-card">
                     <h2>My Skills</h2>
                     <p>Select the skills you can contribute.</p>
 
@@ -95,10 +90,10 @@
                         <label><input type="checkbox" name="skills" value="First Aid"> First Aid</label>
                         <label><input type="checkbox" name="skills" value="Photography"> Photography</label>
                     </div>
-                </section>
+                </div>
 
                 <!-- Availability -->
-                <section class="profile-card">
+                <div class="profile-card">
                     <h2>My Availability</h2>
                     <p>Which days are you generally available?</p>
 
@@ -121,7 +116,7 @@
                             <option value="Evening">Evening</option>
                         </select>
                     </div>
-                </section>
+                </div>
 
                 <div class="profile-actions">
                     <button type="submit" class="dashboard-btn" id="saveProfileBtn">Save Profile</button>
@@ -131,7 +126,7 @@
             </form>
 
         </div>
-    </main>
+</div>
 </div>
 
 <script src="/js/profile.js"></script>
