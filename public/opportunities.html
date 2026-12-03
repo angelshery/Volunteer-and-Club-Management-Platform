@@ -1,3 +1,5 @@
+<!--VIEW OPPORTUNITIES when students log in-->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,11 +10,10 @@
 </head>
 
 <body>
-
-    <div class="dashboard-layout">
-            <h2>Cluviora</h2>
-
             <nav class="navbar">
+                <div class="logo">
+                    <a href="/dashboard">Cluviora</a>
+                </div>
                 <div class="nav-links">
                     <ul>
                         <li><a href="/dashboard">Overview</a></li>
@@ -20,38 +21,25 @@
                         <li><a href="/opportunities" class="active">Volunteer Opportunities</a></li>
                         <li><a href="/my-events">My Events</a></li>
                         <li><a href="/profile">My Profile</a></li>
-                        <li><a href="/logout">Logout</a></li>
+                        <li><a href="/logout" class="logout-btn">Logout</a></li>
                     </ul>
                 </div>
             </nav>
 
         <!-- Main Content -->
         <div class="dashboard-main">
-
             <div class="explore-header">
-
                 <h1>Volunteer Opportunities</h1>
-
-                <p>
-                    Discover meaningful volunteer events,
-                    contribute to your community, and earn
-                    verified volunteer hours.
-                </p>
-
+                <p>Discover meaningful volunteer events, contribute to your community, and earn verified volunteer hours.</p>
             </div>
 
             <!-- Search and Filters -->
             <div class="opportunity-filters">
 
-                <input
-                    type="search"
-                    id="opportunitySearch"
-                    placeholder="Search volunteer opportunities..."
-                    aria-label="Search opportunities"
-                >
+                <input type="search" id="opportunitySearch" placeholder="Search volunteer opportunities..."
+                aria-label="Search opportunities">
 
-                <select id="opportunityCategoryFilter"
-                        aria-label="Filter by category">
+                <select id="opportunityCategoryFilter" aria-label="Filter by category">
 
                     <option value="All">All Categories</option>
                     <option value="Technology">Technology</option>
@@ -65,8 +53,7 @@
 
                 </select>
 
-                <select id="opportunityRegistrationFilter"
-                        aria-label="Filter by registration">
+                <select id="opportunityRegistrationFilter" aria-label="Filter by registration">
 
                     <option value="All">All Opportunities</option>
                     <option value="Registered">My Registrations</option>

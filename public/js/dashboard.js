@@ -1,3 +1,95 @@
+// ===== LOAD STUDENT NAME =====
+
+async function loadStudentName() {
+
+    try {
+
+        const response = await fetch("/api/profile");
+
+        if (!response.ok || response.redirected) {
+            throw new Error("Unable to load student profile");
+        }
+
+        const profile = await response.json();
+
+        document.getElementById("studentName").textContent =
+            profile.fname || "Student";
+
+    } catch (error) {
+
+        console.error(error);
+
+    }
+}
+// ===== LOAD STUDENT ACTIVITY STATISTICS =====
+
+async function loadStudentStats() {
+
+    try {
+
+        // Retrieve student clubs
+        const clubsResponse = await fetch("/api/student/clubs");
+
+        if (!clubsResponse.ok || clubsResponse.redirected) {
+            throw new Error("Unable to load clubs");
+        }
+
+        const clubs = await clubsResponse.json();
+
+        // Count joined clubs
+        const joinedClubs = clubs.filter(function (club) {
+            return Number(club.is_member) === 1;
+        });
+
+        document.getElementById("clubsJoined").textContent =
+            joinedClubs.length;
+
+
+        // Retrieve registered events
+        const eventsResponse = await fetch("/api/student/my-events");
+
+        if (!eventsResponse.ok || eventsResponse.redirected) {
+            throw new Error("Unable to load events");
+        }
+
+        const events = await eventsResponse.json();
+
+        // Total registered events
+        document.getElementById("registeredEvents").textContent =
+            events.length;
+
+
+        // Count attended events
+        const attendedEvents = events.filter(function (event) {
+            return event.status === "attended";
+        });
+
+        document.getElementById("eventsAttended").textContent =
+            attendedEvents.length;
+
+
+        // Calculate verified volunteer hours
+        const totalVerifiedHours = events.reduce(function (total, event) {
+
+            if (Number(event.verified) === 1 &&
+                event.status === "attended") {
+
+                return total + Number(event.hours_claimed || 0);
+            }
+
+            return total;
+
+        }, 0);
+
+        document.getElementById("volunteerHours").textContent =
+            totalVerifiedHours;
+
+    } catch (error) {
+
+        console.error(error);
+
+    }
+}
 // ===== PERSONALIZED CLUB RECOMMENDATIONS =====
 
 async function loadRecommendedClubs() {
@@ -224,7 +316,12 @@ async function loadRecommendedOpportunities() {
 
 }
 
-document.addEventListener(
-    "DOMContentLoaded",
-    loadRecommendedOpportunities
-);
+document.addEventListener("DOMContentLoaded",loadRecommendedOpportunities);
+
+// Load student dashboard information
+document.addEventListener("DOMContentLoaded", function () {
+
+    loadStudentName();
+    loadStudentStats();
+
+});

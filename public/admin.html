@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
+    <title>Admin Dashboard | Cluviora</title>
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="dashboard-page">
 
 <div class="app-layout">
     <!-- Sidebar -->
-    <aside class="sidebar">
+    <div class="sidebar">
         <a href="/admin" class="sidebar-logo">Cluviora</a>
         <p class="sidebar-label">ADMIN MENU</p>
         <nav class="sidebar-nav">
@@ -19,16 +19,15 @@
                 <li><a href="#manageClubs">Manage Clubs</a></li>
                 <li><a href="#manageEvents">Manage Opportunities</a></li>
                 <li><a href="#attendance">Attendance & Hours</a></li>
-                <li style="float: right;"><a href="/logout">Logout</a></li>
+                <li><a href="/logout" class="sidebar-logout">Logout</a></li>
             </ul>
         </nav>
-    </aside>
+    </div>
 
     <!-- Main Content -->
-    <main class="dashboard-main">
-
-        <header class="dashboard-header">
-            <div>
+    <div class="dashboard-main">
+        
+            <div class="dashboard-header">
                 <h1>Admin Dashboard</h1>
                 <p>Welcome, <span id="adminName">Administrator</span>!</p>
             </div>
@@ -37,10 +36,9 @@
                 <span class="user-avatar">🛡️</span>
                 <span>Admin</span>
             </div>
-        </header>
 
         <!-- Overview -->
-        <section id="overview" class="dashboard-section">
+        <div id="overview" class="dashboard-section">
             <div class="welcome-banner">
                 <h2>Manage Your Volunteer Community</h2>
                 <p>Create clubs, organize volunteer events, manage registrations, and track student participation.</p>
@@ -51,84 +49,86 @@
             <div class="stats-grid">
 
                 <div class="stat-card">
-                    <div class="stat-icon">👥</div>
+                    <div class="feature-icon">👥</div>
                     <h3 id="totalClubs">—</h3>
                     <p>Total Clubs</p>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon">📅</div>
+                    <div class="feature-icon">📅</div>
                     <h3 id="totalOpportunities">—</h3>
                     <p>Volunteer Opportunities</p>
                 </div>
                 <div class="stat-card">
-                    <h3>Club Members</h3>
-                    <h2 id="totalMembers">0</h2>
+                    <div class="feature-icon">🧑‍🎓</div>
+                    <h3 id="totalMembers">0</h3>
+                    <p>Club Members</p>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon">📋</div>
+                    <div class="feature-icon">📋</div>
                     <h3 id="totalRegistrations">—</h3>
                     <p>Event Registrations</p>
                 </div>
 
                 <div class="stat-card">
-                    <h3>Attended Registrations</h3>
-                    <h2 id="totalAttended">0</h2>
+                    <div class="feature-icon">✅</div>
+                    <h3 id="totalAttended">0</h3>
+                    <p>Attended Registrations</p>
                 </div>
 
                 <div class="stat-card">
-                    <div class="stat-icon">⏱️</div>
+                    <div class="feature-icon">⏱️</div>
                     <h3 id="totalVerifiedHours">—</h3>
                     <p>Verified Volunteer Hours</p>
                 </div>
 
             </div>
-        </section>
+        </div>
 
         <!-- Manage Clubs -->
-        <section id="manageClubs" class="dashboard-section">
+        <div id="manageClubs" class="dashboard-section">
             <div class="section-heading">
                 <h2>Manage Clubs</h2>
                 <button type="button" class="dashboard-btn" id="addClubBtn">+ Add Club</button>
             </div>
                 <!-- Add Club Form -->
-    <div id="addClubFormContainer" class="profile-card" hidden>
-        <h3 id="clubFormTitle">Create a New Club</h3>
-        <form id="addClubForm">
-            <div class="form-group">
-                <label for="clubName">Club Name</label>
-                <input type="text" id="clubName" maxlength="150" required>
-            </div>
+        <div id="addClubFormContainer" class="profile-card" hidden>
+            <h3 id="clubFormTitle">Create a New Club</h3>
+            <form id="addClubForm">
+                <div class="form-group">
+                    <label for="clubName">Club Name</label>
+                    <input type="text" id="clubName" maxlength="150" required>
+                </div>
 
-            <div class="form-group">
-                <label for="clubCategory">Category</label>
+                <div class="form-group">
+                    <label for="clubCategory">Category</label>
 
-                <select id="clubCategory" required>
-                    <option value="">Select Category</option>
-                    <option value="Technology">Technology</option>
-                    <option value="Education">Education</option>
-                    <option value="Environment">Environment</option>
-                    <option value="Healthcare">Healthcare</option>
-                    <option value="Community Service">Community Service</option>
-                    <option value="Arts & Culture">Arts & Culture</option>
-                    <option value="Sports">Sports</option>
-                    <option value="Other">Other</option>
-                </select>
-            </div>
+                    <select id="clubCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Education">Education</option>
+                        <option value="Environment">Environment</option>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Community Service">Community Service</option>
+                        <option value="Arts & Culture">Arts & Culture</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
 
-            <div class="form-group">
-                <label for="clubDescription">Description</label>
-                <textarea id="clubDescription" rows="4" placeholder="Describe the purpose of this club" required></textarea>
-            </div>
+                <div class="form-group">
+                    <label for="clubDescription">Description</label>
+                    <textarea id="clubDescription" rows="4" placeholder="Describe the purpose of this club" required></textarea>
+                </div>
 
-            <div class="club-form-actions">
-                <button type="submit" class="dashboard-btn" id="saveClubBtn">Save Club</button>
-                <button type="button" class="cancel-btn" id="cancelClubBtn">Cancel</button>
-            </div>
+                <div class="club-form-actions">
+                    <button type="submit" class="dashboard-btn" id="saveClubBtn">Save Club</button>
+                    <button type="button" class="cancel-btn" id="cancelClubBtn">Cancel</button>
+                </div>
 
-        </form>
-    </div>
+            </form>
+        </div>
 
     <p id="clubMessage" role="status"></p>
             <div class="content-panel">
@@ -137,57 +137,70 @@
                     <p class="empty-message">Club management will be connected to the database next.</p>
                 </div>
             </div>
-        </section>
+        </div>
 
         <!-- Manage Opportunities -->
-        <section id="manageEvents" class="dashboard-section">
+        <div id="manageEvents" class="dashboard-section">
             <div class="section-heading">
                 <h2>Manage Volunteer Opportunities</h2>
                 <button type="button" class="dashboard-btn" id="addOpportunityBtn">+ Add Opportunity</button>
             </div>
 
+            <!-- Add Opportunity Form -->
             <div id="addOpportunityFormContainer" class="profile-card" hidden>
 
                 <h3 id="opportunityFormTitle">Create a Volunteer Opportunity</h3>
 
                 <form id="addOpportunityForm">
+                    <div class="form-group">
+                        <label for="opportunityTitle">Opportunity Title</label>
+                        <input type="text" id="opportunityTitle" required>
+                    </div>
 
-                    <label for="opportunityTitle">Opportunity Title</label>
-                    <input type="text" id="opportunityTitle" required>
+                    <div class="form-group">
+                        <label for="opportunityClub">Select Club</label>
+                        <select id="opportunityClub" required>
+                            <option value="">Select a club</option>
+                        </select>
+                    </div>
 
-                    <label for="opportunityClub">Select Club</label>
-                    <select id="opportunityClub" required>
-                        <option value="">Select a club</option>
-                    </select>
+                    <div class="form-group">
+                        <label for="opportunityDescription">Description</label>
+                        <textarea id="opportunityDescription" required></textarea>
+                    </div>
 
-                    <label for="opportunityDescription">Description</label>
-                    <textarea id="opportunityDescription" required></textarea>
+                    <div class="form-group">
+                        <label for="opportunityLocation">Location</label>
+                        <input type="text" id="opportunityLocation" required>
+                    </div>
 
-                    <label for="opportunityLocation">Location</label>
-                    <input type="text" id="opportunityLocation" required>
+                    <div class="form-group">
+                        <label for="opportunityDate">Event Date and Time</label>
+                        <input type="datetime-local" id="opportunityDate" required>
+                    </div>
 
-                    <label for="opportunityDate">Event Date and Time</label>
-                    <input type="datetime-local" id="opportunityDate" required>
+                    <div class="form-group">
+                        <label for="opportunityHours">Volunteer Hours</label>
+                        <input type="number" id="opportunityHours" min="0.5" step="0.5" required>
+                    </div>
 
-                    <label for="opportunityHours">Volunteer Hours</label>
-                    <input type="number" id="opportunityHours" min="0.5" step="0.5" required>
+                    <div class="form-group">
+                        <label for="opportunitySpots">Available Spots</label>
+                        <input type="number" id="opportunitySpots" min="1" step="1" required>
+                    </div>
 
-                    <label for="opportunitySpots">Available Spots</label>
-                    <input type="number" id="opportunitySpots" min="1" step="1" required>
-
-                    <label for="opportunityTags">Tags (comma-separated)</label>
-                    <input type="text" id="opportunityTags"
-                        placeholder="Environment, Outdoors, Community">
+                    <div class="form-group">
+                        <label for="opportunityTags">Tags (comma-separated)</label>
+                        <input type="text" id="opportunityTags"
+                            placeholder="Environment, Outdoors, Community">
+                    </div>
 
                     <div class="club-form-actions">
                         <button type="submit" class="dashboard-btn" id="saveOpportunityBtn">
                             Save Opportunity
                         </button>
 
-                        <button type="button" class="cancel-btn"
-                                id="cancelOpportunityBtn">
-                            Cancel
-                        </button>
+                        <button type="button" class="cancel-btn" id="cancelOpportunityBtn">Cancel</button>
                     </div>
 
                 </form>
@@ -202,68 +215,61 @@
                     <p class="empty-message">Opportunities will appear here after connecting the database.</p>
                 </div>
             </div>
-        </section>
+        </div>
 
         <!-- Attendance & Volunteer hours-->
-        <section id="attendance" class="dashboard-section">
+        <div id="attendance" class="dashboard-section">
             <h2>Attendance & Volunteer Hours</h2>
                 <p>
                     Review event attendance and verify
                     students' volunteer hours.
                 </p>
 
-                <div id="attendanceList">
-                    <input
-        type="text"
-        id="attendanceSearch"
-        placeholder="Search student or event..."
-    >
+                <div id="attendanceList" class="club-filters attendance-filters">
+                    <input type="text" id="attendanceSearch" placeholder="Search student or event...">
 
-    <select id="attendanceStatusFilter">
-        <option value="All">All Statuses</option>
-        <option value="registered">Registered</option>
-        <option value="attended">Attended</option>
-        <option value="absent">Absent</option>
-    </select>
+                    <select id="attendanceStatusFilter">
+                        <option value="All">All Statuses</option>
+                        <option value="registered">Registered</option>
+                        <option value="attended">Attended</option>
+                        <option value="absent">Absent</option>
+                    </select>
                 </div>
+
                 <!-- Feedback Messages -->
-<p id="attendanceMessage" aria-live="polite"></p>
+                <p id="attendanceMessage" aria-live="polite"></p>
 
-<!-- Registration Count -->
-<p id="attendanceResultsCount">0 registrations found</p>
+                <!-- Registration Count -->
+                <p id="attendanceResultsCount">0 registrations found</p>
 
-<!-- Attendance Table -->
-<div class="attendance-table-container">
+                <!-- Attendance Table -->
+                <div class="attendance-table-container">
 
-    <table class="attendance-table">
+                    <table class="attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Event</th>
+                                <th>Event Date</th>
+                                <th>Status</th>
+                                <th>Hours</th>
+                                <th>Verification</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody">
 
-        <thead>
-            <tr>
-                <th>Student</th>
-                <th>Event</th>
-                <th>Event Date</th>
-                <th>Status</th>
-                <th>Hours</th>
-                <th>Verification</th>
-                <th>Action</th>
-            </tr>
-        </thead>
+                            <!-- Student registrations appear here -->
 
-        <tbody id="attendanceTableBody">
+                        </tbody>
 
-            <!-- Student registrations appear here -->
+                    </table>
 
-        </tbody>
-
-    </table>
-
-</div>
+                </div>
 
 <!-- ===== ATTENDANCE MANAGEMENT FORM ===== -->
 
-<div id="attendanceFormContainer"
-     class="attendance-form-container"
-     hidden>
+<div id="attendanceFormContainer" class="attendance-form-container" hidden>
 
     <h3>Manage Student Attendance</h3>
 
@@ -275,6 +281,7 @@
         <input type="hidden" id="attendanceRegistrationId">
 
         <!-- Attendance Status -->
+         <div class="form-group">
         <label for="attendanceStatus">
             Attendance Status
         </label>
@@ -284,52 +291,30 @@
             <option value="attended">Attended</option>
             <option value="absent">Absent</option>
         </select>
+        </div>
 
         <!-- Volunteer Hours -->
-        <label for="attendanceHours">
-            Volunteer Hours
-        </label>
-
-        <input
-            type="number"
-            id="attendanceHours"
-            min="0"
-            step="0.5"
-            value="0"
-            required
-        >
+         <div class="form-group">
+        <label for="attendanceHours">Volunteer Hours</label>
+        <input type="number" id="attendanceHours" min="0" step="0.5" value="0" required>
+        </div>
 
         <!-- Verification -->
         <label class="attendance-checkbox-label">
-            <input type="checkbox" id="attendanceVerified">
-            Verify Volunteer Hours
+            <input type="checkbox" id="attendanceVerified">Verify Volunteer Hours
         </label>
 
         <!-- Notes -->
-        <label for="attendanceNotes">
-            Attendance Notes
-        </label>
-
-        <textarea
-            id="attendanceNotes"
-            rows="3"
-            maxlength="1000"
-            placeholder="Enter attendance notes..."
-        ></textarea>
+         <div class="form-group">
+        <label for="attendanceNotes">Attendance Notes</label>
+        <textarea id="attendanceNotes" rows="3" maxlength="1000" placeholder="Enter attendance notes..."></textarea>
+        </div>
 
         <!-- Form Buttons -->
         <div class="attendance-form-actions">
 
-            <button type="submit" class="dashboard-btn">
-                Save Attendance
-            </button>
-
-            <button
-                type="button"
-                id="cancelAttendanceEdit"
-                class="cancel-registration-btn">
-                Cancel
-            </button>
+            <button type="submit" class="dashboard-btn">Save Attendance</button>
+            <button type="button" id="cancelAttendanceEdit" class="cancel-registration-btn">Cancel</button>
 
         </div>
 
@@ -337,14 +322,7 @@
 
 </div>
 
-        </section>
-
-<p id="adminStatsMessage" aria-live="polite"></p>
-            </div>
-        </section>
-
-    </main>
-</div>
+    <p id="adminStatsMessage" aria-live="polite"></p>
 
 <script src="/js/admin.js"></script>
 </body>

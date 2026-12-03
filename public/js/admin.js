@@ -1107,3 +1107,22 @@ async function loadAdminStatistics() {
 // ===== INITIAL STATISTICS LOAD =====
 
 loadAdminStatistics();
+
+const sidebarLinks = document.querySelectorAll(
+    ".sidebar-nav a"
+);
+
+sidebarLinks.forEach(link => {
+    link.addEventListener("click", function() {
+
+        if (this.classList.contains("sidebar-logout")) {
+            return;
+        }
+
+        sidebarLinks.forEach(item => {
+            item.classList.remove("selected");
+        });
+
+        this.classList.add("selected");
+    });
+});

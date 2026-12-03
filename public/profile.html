@@ -3,22 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile | Volunteer Hub</title>
+    <title>My Profile | Cluviora</title>
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 
-<div class="app-layout">
-        <h2>Cluviora</h2>
         <nav class="navbar">
+            <div class="logo">
+                <a href="/dashboard">Cluviora</a>
+            </div>
             <div class="nav-links">
                 <ul>
                     <li><a href="/dashboard">Overview</a></li>
                     <li><a href="/clubs">Explore Clubs</a></li>
                     <li><a href="/opportunities">Opportunities</a></li>
                     <li><a href="/my-events">My Events</a></li>
-                    <li><a href="/profile" class="selected">My Profile</a></li>
-                    <li><a href="/logout" class="sidebar-logout">Logout</a></li>
+                    <li><a href="/profile" class="active">My Profile</a></li>
+                    <li><a href="/logout" class="logout-btn">Logout</a></li>
                 </ul>
             </div>
         </nav>
@@ -120,14 +121,14 @@
 
                 <div class="profile-actions">
                     <button type="submit" class="dashboard-btn" id="saveProfileBtn">Save Profile</button>
-                    <p id="profileMessage" role="status" aria-live="polite"></p>
+                    <p id="profileMessage"></p>
                 </div>
 
             </form>
 
         </div>
 </div>
-</div>
+
 
 <script src="/js/profile.js"></script>
 </body>

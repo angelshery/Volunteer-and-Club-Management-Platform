@@ -9,10 +9,12 @@
     <title>Student Dashboard | Cluviora</title>
     <link rel="stylesheet" href="/styles.css">
 </head>
-<body class="dashboard-page">
-    <h2 class="logo">Cluviora</h2>
+<body>
     <!-- Navigation bar -->
         <nav class="navbar">
+            <div class="logo">
+                <a href="/dashboard">Cluviora</a>
+            </div>
             <div class="nav-links">
                 <ul>
                     <li><a href="/dashboard" class="active">Overview</a></li>
@@ -20,7 +22,7 @@
                     <li><a href="/opportunities">Volunteer Opportunities</a></li>
                     <li><a href="/my-events">My Events</a></li>
                     <li><a href="/profile">My Profile</a></li>
-                    <li><a href="/logout">Logout</a></li>
+                    <li><a href="/logout" class="logout-btn">Logout</a></li>
                 </ul>
             </div>
         </nav>
@@ -77,44 +79,35 @@
                 <div class="action-card">
                     <h3>👥 Join a Club</h3>
                     <p>Discover organizations that match your interests and skills.</p>
-                    <a href="/clubs.html" class="cta-btn">Explore Clubs →</a>
+                    <a href="/clubs" class="cta-btn">Explore Clubs →</a>
                 </div>
 
                 <div class="action-card">
-                    <h3>📅 Find Volunteer Events</h3>
+                    <h3>📅 Find Volunteer Opportunities</h3>
                     <p>Browse upcoming opportunities and register for events.</p>
-                    <a href="/opportunities.html" class="cta-btn">Browse Events →</a>
+                    <a href="/opportunities" class="cta-btn">Browse Opportunities →</a>
                 </div>
 
                 <div class="action-card">
                     <h3>👤 Complete Your Profile</h3>
                     <p>Add your interests, skills, and availability for better recommendations.</p>
-                    <a href="/profile.html" class="cta-btn">Update Profile →</a>
+                    <a href="/profile" class="cta-btn">Update Profile →</a>
                 </div>
-            </div>
-        </div>
-
-        <!-- Upcoming Events -->
-        <div class="dashboard-section">
-            <div class="section-heading">
-                <h2>My Upcoming Events</h2>
-                <a href="/my-events.html" class="cta-btn">View All →</a>
-            </div>
-            <div class="content-panel" id="upcomingEvents">
-                <p class="empty-message">Event information will appear here once you register for opportunities.
-                </p>
+                <div class="action-card">
+                    <h3>🗓️ My Events</h3>
+                    <p>View your upcoming events, registrations, and volunteer hours.</p>
+                    <a href="/my-events" class="cta-btn">View My Events →</a>
+                </div>
             </div>
         </div>
 
         <!-- ===== PERSONALIZED CLUB RECOMMENDATIONS ===== -->
 
-        <div class="recommendation-section">
+        <div class="dashboard-section">
             <h2>Recommended Clubs for You</h2>
             <p>Discover clubs that match your interests and skills.</p>
             <p id="recommendedClubsMessage"></p>
-            <div id="recommendedClubsList"
-                class="recommendation-grid">
-            </div>
+            <div id="recommendedClubsList" class="recommendation-grid"></div>
         </div>
 
         <!-- ===== PERSONALIZED VOLUNTEER RECOMMENDATIONS ===== -->
