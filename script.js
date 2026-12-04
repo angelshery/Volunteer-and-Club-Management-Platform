@@ -3,7 +3,76 @@ const crypt = require("crypto");
 const session = require("express-session");
 const mysql = require("mysql2");
 const path = require("path");
+const multer = require("multer");
+const fs = require("fs");
 const app = express();
+
+// Configure image uploads
+const imageFolder = path.join(__dirname, "public", "images");
+
+fs.mkdirSync(imageFolder, { recursive: true });
+
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: {
+        fileSize: 5 * 1024 * 1024
+    }
+});
+
+function uploadImage(req, res, next) {
+    upload.single("image")(req, res, function (err) {
+        if (err) {
+            return res.status(400).json({
+                error: "Unable to upload image. Maximum size is 5 MB."
+            });
+        }
+
+        req.imageUrl = null;
+
+        if (!req.file) {
+            return next();
+        }
+
+        const data = req.file.buffer;
+        let extension;
+
+        if (data.subarray(0, 3).equals(
+            Buffer.from([255, 216, 255])
+        )) {
+            extension = ".jpg";
+        } else if (data.subarray(0, 8).equals(
+            Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])
+        )) {
+            extension = ".png";
+        } else if (
+            data.toString("ascii", 0, 4) === "RIFF" &&
+            data.toString("ascii", 8, 12) === "WEBP"
+        ) {
+            extension = ".webp";
+        } else {
+            return res.status(400).json({
+                error: "Only JPG, PNG and WebP images are allowed."
+            });
+        }
+
+        const filename = crypt.randomUUID() + extension;
+
+        fs.writeFile(
+            path.join(imageFolder, filename),
+            data,
+            function (error) {
+                if (error) {
+                    return res.status(500).json({
+                        error: "Could not save image."
+                    });
+                }
+
+                req.imageUrl = "/images/" + filename;
+                next();
+            }
+        );
+    });
+}
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
@@ -60,29 +129,35 @@ app.get("/admin", requireAdmin, (req, res) => {
 // Prevent direct access to protected HTML pages
 app.use((req, res, next) => {
 
-    if (req.path === "/dashboard.html") {
+    const studentPages = [
+        "/dashboard.html",
+        "/clubs.html",
+        "/opportunities.html",
+        "/my-events.html",
+        "/profile.html"
+    ];
+
+    // Protect student pages
+    if (studentPages.includes(req.path.toLowerCase())) {
+
         return requireLogin(req, res, () => {
+
             if (req.session.role !== "student") {
                 return res.status(403).send("Access denied");
             }
+
             next();
         });
     }
 
-    if (req.path === "/admin.html") {
+    // Protect admin page
+    if (req.path.toLowerCase() === "/admin.html") {
         return requireAdmin(req, res, next);
     }
-    if (req.path === "/profile.html") {
-    return requireLogin(req, res, () => {
-        if (req.session.role !== "student") {
-            return res.status(403).send("Access denied");
-        }
-        next();
-    });
-}
 
     next();
 });
+
 // ===== STUDENT PROFILE PAGE =====
 
 app.get(["/profile", "/profile.html"], requireLogin, function (req, res) {
@@ -327,7 +402,7 @@ app.put("/api/profile", requireStudentApi, function (req, res) {
 });
 
 // CREATE CLUB - Admin only
-app.post("/api/clubs", requireAdmin, function (req, res) {
+app.post("/api/clubs", requireAdmin, uploadImage, function (req, res) {
 
     const { name, category, description } = req.body;
 
@@ -349,8 +424,8 @@ app.post("/api/clubs", requireAdmin, function (req, res) {
     // SQL query to insert a new club
     const sql = `
         INSERT INTO clubs
-        (name, category, description, created_by)
-        VALUES (?, ?, ?, ?)
+        (name, category, description, created_by, image_url)
+        VALUES (?, ?, ?, ?, ?)
     `;
 
     conn.query(
@@ -359,7 +434,8 @@ app.post("/api/clubs", requireAdmin, function (req, res) {
             name.trim(),
             category.trim(),
             description.trim(),
-            req.session.userId
+            req.session.userId,
+            req.imageUrl
         ],
         function (err, result) {
 
@@ -383,7 +459,7 @@ app.post("/api/clubs", requireAdmin, function (req, res) {
 app.get("/api/clubs", requireAdmin, function (req, res) {
 
     const sql = `
-        SELECT id, name, category, description, created_at
+        SELECT id, name, category, description, created_at, image_url
         FROM clubs
         WHERE created_by = ?
         ORDER BY created_at DESC
@@ -405,7 +481,7 @@ app.get("/api/clubs", requireAdmin, function (req, res) {
 
 
 // UPDATE CLUB - Admin only
-app.put("/api/clubs/:id", requireAdmin, function (req, res) {
+app.put("/api/clubs/:id", requireAdmin, uploadImage,function (req, res) {
 
     const clubId = req.params.id;
     const { name, category, description } = req.body;
@@ -427,9 +503,12 @@ app.put("/api/clubs/:id", requireAdmin, function (req, res) {
 
     const sql = `
         UPDATE clubs
-        SET name = ?, category = ?, description = ?
+        SET name = ?, category = ?, description = ?,
+        image_url = COALESCE(?, image_url)
         WHERE id = ? AND created_by = ?
     `;
+    // COALESCE ensures that if the administrator edits a club without selecting a new image, 
+    // the previous image is retained.
 
     conn.query(
         sql,
@@ -437,6 +516,7 @@ app.put("/api/clubs/:id", requireAdmin, function (req, res) {
             name.trim(),
             category.trim(),
             description.trim(),
+            req.imageUrl,
             clubId,
             req.session.userId
         ],
@@ -533,7 +613,7 @@ app.delete("/api/clubs/:id", requireAdmin, function (req, res) {
 
 // ===== CREATE VOLUNTEER OPPORTUNITY =====
 
-app.post("/api/opportunities", requireAdmin, function (req, res) {
+app.post("/api/opportunities", requireAdmin, uploadImage, function (req, res) {
 
     const {club_id,title,description,location,event_date,hours,spots,tags} = req.body;
 
@@ -584,8 +664,8 @@ app.post("/api/opportunities", requireAdmin, function (req, res) {
             const sql = `
                 INSERT INTO opportunities
                 (club_id, title, description, location,
-                event_date, hours, spots, tags)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                event_date, hours, spots, tags, image_url)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             `;
 
             conn.query(
@@ -598,7 +678,8 @@ app.post("/api/opportunities", requireAdmin, function (req, res) {
                     event_date,
                     Number(hours),
                     Number(spots),
-                    tags || ""
+                    tags || "",
+                    req.imageUrl
                 ],
                 function (err, result) {
 
@@ -636,6 +717,7 @@ app.get("/api/opportunities", requireAdmin, function (req, res) {
             o.hours,
             o.spots,
             o.tags,
+            o.image_url,
             c.name AS club_name
         FROM opportunities o
         INNER JOIN clubs c ON o.club_id = c.id
@@ -660,7 +742,7 @@ app.get("/api/opportunities", requireAdmin, function (req, res) {
 
 // ===== UPDATE VOLUNTEER OPPORTUNITY =====
 
-app.put("/api/opportunities/:id", requireAdmin, function (req, res) {
+app.put("/api/opportunities/:id", requireAdmin, uploadImage, function (req, res) {
 
     const opportunityId = req.params.id;
 
@@ -706,7 +788,8 @@ app.put("/api/opportunities/:id", requireAdmin, function (req, res) {
             o.event_date = ?,
             o.hours = ?,
             o.spots = ?,
-            o.tags = ?
+            o.tags = ?,
+            o.image_url = COALESCE(?, o.image_url)
         WHERE o.id = ?
         AND c.created_by = ?
         AND newClub.created_by = ?
@@ -723,6 +806,7 @@ app.put("/api/opportunities/:id", requireAdmin, function (req, res) {
             Number(hours),
             Number(spots),
             tags || "",
+            req.imageUrl,
             opportunityId,
             req.session.userId,
             req.session.userId
@@ -1139,6 +1223,7 @@ app.get("/api/student/clubs", requireStudentApi, function (req, res) {
             c.name,
             c.category,
             c.description,
+            c.image_url,
 
             (
                 SELECT COUNT(*)
@@ -1342,6 +1427,7 @@ app.get("/api/student/opportunities", requireStudentApi, function (req, res) {
             o.club_id,
             o.title,
             o.description,
+            o.image_url,
             o.location,
             o.event_date,
             o.hours,
@@ -1621,6 +1707,7 @@ app.get("/api/student/my-events", requireStudentApi, function (req, res) {
 
             o.title,
             o.description,
+            o.image_url,
             o.location,
             o.event_date,
             o.hours AS event_hours,
@@ -1755,7 +1842,8 @@ app.get(
                     c.id,
                     c.name,
                     c.category,
-                    c.description
+                    c.description,
+                    c.image_url
                 FROM clubs c
                 WHERE NOT EXISTS (
                     SELECT 1
@@ -1885,8 +1973,10 @@ app.get(
                     o.hours,
                     o.spots,
                     o.tags,
+                    o.image_url,
                     c.name AS club_name,
                     c.category AS club_category,
+                    c.image_url AS club_image_url,
 
                     (
                         SELECT COUNT(*)

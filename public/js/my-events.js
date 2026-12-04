@@ -95,6 +95,15 @@ function displayMyEvents(events) {
         const card = document.createElement("div");
         card.className = "my-event-card";
 
+        if (event.image_url) {
+            const image = document.createElement("img");
+            image.src = event.image_url;
+            image.alt = event.title;
+            image.className = "card-image";
+
+            card.appendChild(image);
+        }
+
         const title = document.createElement("h3");
         title.textContent = event.title;
 

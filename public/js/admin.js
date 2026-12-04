@@ -37,11 +37,22 @@ addClubForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     // Get values entered by admin
-    const clubData = {
-        name: document.getElementById("clubName").value,
-        category: document.getElementById("clubCategory").value,
-        description: document.getElementById("clubDescription").value
-    };
+    const clubData = new FormData();
+
+    clubData.append("name",
+        document.getElementById("clubName").value);
+
+    clubData.append("category",
+        document.getElementById("clubCategory").value);
+
+    clubData.append("description",
+        document.getElementById("clubDescription").value);
+
+    const clubImage = document.getElementById("clubImage").files[0];
+
+    if (clubImage) {
+        clubData.append("image", clubImage);
+    }
 
     try {
         // Send club information to Express backend
@@ -56,10 +67,7 @@ addClubForm.addEventListener("submit", async function (event) {
 
         const response = await fetch(url, {
             method: method,
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(clubData)
+            body: clubData
         });
 
         const result = await response.json();
@@ -120,6 +128,16 @@ async function loadClubs() {
             const card = document.createElement("div");
             card.className = "club-card";
 
+            // Display club image
+            if (club.image_url) {
+                const image = document.createElement("img");
+                image.src = club.image_url;
+                image.alt = club.name;
+                image.className = "card-image";
+
+                card.appendChild(image);
+            }
+
             const name = document.createElement("h3");
             name.textContent = club.name;
 
@@ -177,6 +195,7 @@ loadClubs();
 
 function editClub(club) {
 
+    document.getElementById("clubImage").value = "";
     // Store the ID of the club being edited
     editingClubId = club.id;
 
@@ -349,30 +368,38 @@ addOpportunityForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     // Get values entered by the admin
-    const opportunityData = {
+    const opportunityData = new FormData();
 
-        club_id: Number(
-            document.getElementById("opportunityClub").value
-        ),
+    opportunityData.append("club_id",
+        document.getElementById("opportunityClub").value);
 
-        title: document.getElementById("opportunityTitle").value,
+    opportunityData.append("title",
+        document.getElementById("opportunityTitle").value);
 
-        description: document.getElementById("opportunityDescription").value,
+    opportunityData.append("description",
+        document.getElementById("opportunityDescription").value);
 
-        location: document.getElementById("opportunityLocation").value,
+    opportunityData.append("location",
+        document.getElementById("opportunityLocation").value);
 
-        event_date: document.getElementById("opportunityDate").value.replace("T", " ") + ":00",
+    opportunityData.append("event_date",document.getElementById("opportunityDate")
+            .value.replace("T", " ") + ":00");
 
-        hours: Number(
-            document.getElementById("opportunityHours").value
-        ),
+    opportunityData.append("hours",
+        document.getElementById("opportunityHours").value);
 
-        spots: Number(
-            document.getElementById("opportunitySpots").value
-        ),
+    opportunityData.append("spots",
+        document.getElementById("opportunitySpots").value);
 
-        tags: document.getElementById("opportunityTags").value
-    };
+    opportunityData.append("tags",
+        document.getElementById("opportunityTags").value);
+
+    const opportunityImage =
+        document.getElementById("opportunityImage").files[0];
+
+    if (opportunityImage) {
+        opportunityData.append("image", opportunityImage);
+    }
 
     try {
 
@@ -388,10 +415,7 @@ const method = editingOpportunityId === null
 
 const response = await fetch(url, {
     method: method,
-    headers: {
-        "Content-Type": "application/json"
-    },
-    body: JSON.stringify(opportunityData)
+    body: opportunityData
 });
 
 
@@ -462,6 +486,16 @@ async function loadOpportunities() {
 
             const card = document.createElement("div");
             card.className = "opportunity-card";
+
+            // Display opportunity image
+            if (opportunity.image_url) {
+                const image = document.createElement("img");
+                image.src = opportunity.image_url;
+                image.alt = opportunity.title;
+                image.className = "card-image";
+
+                card.appendChild(image);
+            }
 
             // Opportunity title
             const title = document.createElement("h3");
@@ -554,6 +588,7 @@ loadOpportunities();
 
 async function editOpportunity(opportunity) {
 
+    document.getElementById("opportunityImage").value = "";
     // Store the ID of the opportunity being edited
     editingOpportunityId = opportunity.id;
 

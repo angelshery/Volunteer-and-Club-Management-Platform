@@ -122,6 +122,11 @@
                     <textarea id="clubDescription" rows="4" placeholder="Describe the purpose of this club" required></textarea>
                 </div>
 
+                <div class="form-group">
+                    <label for="clubImage">Club Image</label>
+                    <input type="file" id="clubImage" name="image" accept="image/jpeg,image/png,image/webp,image/jpg" required>
+                </div>
+
                 <div class="club-form-actions">
                     <button type="submit" class="dashboard-btn" id="saveClubBtn">Save Club</button>
                     <button type="button" class="cancel-btn" id="cancelClubBtn">Cancel</button>
@@ -193,6 +198,11 @@
                         <label for="opportunityTags">Tags (comma-separated)</label>
                         <input type="text" id="opportunityTags"
                             placeholder="Environment, Outdoors, Community">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="opportunityImage">Opportunity Image</label>
+                        <input type="file" id="opportunityImage" name="image" accept="image/jpeg,image/jpg,image/png,image/webp">
                     </div>
 
                     <div class="club-form-actions">

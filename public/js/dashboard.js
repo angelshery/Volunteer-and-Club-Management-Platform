@@ -129,6 +129,15 @@ async function loadRecommendedClubs() {
             const card = document.createElement("div");
             card.className = "recommendation-card";
 
+            if (club.image_url) {
+                const image = document.createElement("img");
+                image.src = club.image_url;
+                image.alt = club.name;
+                image.className = "card-image";
+
+                card.appendChild(image);
+            }
+
             // Club name
             const name = document.createElement("h3");
             name.textContent = club.name;
@@ -233,6 +242,15 @@ async function loadRecommendedOpportunities() {
 
             const card = document.createElement("div");
             card.className = "recommendation-card";
+
+            if (event.image_url) {
+                const image = document.createElement("img");
+                image.src = event.image_url;
+                image.alt = event.title;
+                image.className = "card-image";
+
+                card.appendChild(image);
+            }
 
             // Opportunity title
             const title = document.createElement("h3");

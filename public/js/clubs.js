@@ -61,6 +61,16 @@ function displayClubs(clubs) {
         const card = document.createElement("div");
         card.className = "club-card";
 
+        // Display club image
+        if (club.image_url) {
+            const image = document.createElement("img");
+            image.src = club.image_url;
+            image.alt = club.name;
+            image.className = "card-image";
+
+            card.appendChild(image);
+        }
+
         // Club name
         const name = document.createElement("h3");
         name.textContent = club.name;

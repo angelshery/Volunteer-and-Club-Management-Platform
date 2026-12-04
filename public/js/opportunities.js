@@ -77,6 +77,16 @@ function displayOpportunities(opportunities) {
         const card = document.createElement("div");
         card.className = "opportunity-card";
 
+        // Display opportunity image
+        if (opportunity.image_url) {
+            const image = document.createElement("img");
+            image.src = opportunity.image_url;
+            image.alt = opportunity.title;
+            image.className = "card-image";
+
+            card.appendChild(image);
+        }
+
         // Opportunity title
         const title = document.createElement("h3");
         title.textContent = opportunity.title;
